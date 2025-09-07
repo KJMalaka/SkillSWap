@@ -100,7 +100,7 @@ export function BookingForm({ service, onBookingSuccess }: BookingFormProps) {
                 <Input placeholder="you@example.com" {...field} />
               </FormControl>
               <FormMessage />
-            </FormIte>
+            </FormItem>
           )}
         />
         <FormField
