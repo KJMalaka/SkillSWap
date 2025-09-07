@@ -19,7 +19,7 @@ export default function ServicesPage() {
       <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
         <div className="text-center md:text-left">
           <h1 className="text-3xl font-bold font-headline text-foreground">
-            Explore Services
+            Explore Services in Cape Town
           </h1>
           <p className="text-muted-foreground mt-1">Find your next skill or offer your own.</p>
         </div>

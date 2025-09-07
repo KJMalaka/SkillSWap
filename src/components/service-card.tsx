@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Star, Coins, CircleDollarSign } from "lucide-react";
+import { Star } from "lucide-react";
 
 import {
   Card,
@@ -53,16 +53,10 @@ export function ServiceCard({ service }: ServiceCardProps) {
         </div>
       </CardContent>
       <CardFooter className="p-4 pt-0 flex justify-end items-center gap-4 bg-card">
-        {service.price.credits && (
-            <div className="flex items-center gap-1.5 font-semibold text-primary">
-                <Coins className="w-5 h-5" />
-                <span>{service.price.credits}</span>
-            </div>
-        )}
         {service.price.cash && (
             <div className="flex items-center gap-1.5 font-semibold text-emerald-600">
-                <CircleDollarSign className="w-5 h-5" />
-                <span>${service.price.cash.toFixed(2)}</span>
+                <span className="font-semibold">R</span>
+                <span>{service.price.cash.toFixed(2)}</span>
             </div>
         )}
       </CardFooter>

@@ -12,12 +12,11 @@ export type Review = {
 };
 
 export type Service = {
-  id: string;
+  id:string;
   title: string;
   description: string;
   category: string;
   price: {
-    credits?: number;
     cash?: number;
   };
   provider: User;
