@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Layers, Coins, User as UserIcon, LogOut, Settings, LayoutDashboard } from "lucide-react";
+import { Layers, Coins, User as UserIcon, LogOut, Settings, LayoutDashboard, Menu } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -14,13 +14,30 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import { SearchBar } from "@/components/search-bar";
+import React from "react";
+
+const NavLink = ({ href, children }: { href: string, children: React.ReactNode }) => (
+    <SheetClose asChild>
+        <Link href={href}>
+            {children}
+        </Link>
+    </SheetClose>
+);
+
+const mainNavLinks = [
+    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/profile", label: "Profile", icon: UserIcon },
+    { href: "/credits", label: "Credits", icon: Coins },
+    { href: "/settings", label: "Settings", icon: Settings },
+];
 
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
-        <div className="mr-4 hidden md:flex">
+        <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -43,10 +60,32 @@ export function SiteHeader() {
         </div>
         
         <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
+           <div className="md:hidden">
+             <Sheet>
+                <SheetTrigger asChild>
+                    <Button variant="ghost" size="icon">
+                        <Menu className="h-6 w-6" />
+                        <span className="sr-only">Toggle Menu</span>
+                    </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="w-[300px] sm:w-[400px]">
+                   <nav className="flex flex-col gap-4 mt-8">
+                       {mainNavLinks.map(link => (
+                           <NavLink href={link.href} key={link.href}>
+                               <div className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
+                                  <link.icon className="h-5 w-5" />
+                                  {link.label}
+                               </div>
+                           </NavLink>
+                       ))}
+                   </nav>
+                </SheetContent>
+            </Sheet>
+           </div>
           <div className="w-full flex-1 md:w-auto md:flex-none">
             <SearchBar />
           </div>
-          <nav className="flex items-center space-x-2">
+          <nav className="hidden md:flex items-center space-x-2">
             <Button>List a Service</Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
