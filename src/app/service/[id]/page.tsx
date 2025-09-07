@@ -1,6 +1,7 @@
 
 "use client"
 
+import { useState } from "react";
 import Image from "next/image";
 import { services } from "@/lib/data";
 import { notFound } from "next/navigation";
@@ -27,11 +28,16 @@ import {
 import { BookingForm } from "@/components/booking-form";
 
 export default function ServiceDetailPage({ params }: { params: { id: string } }) {
+  const [dialogOpen, setDialogOpen] = useState(false);
   const service = services.find((s) => s.id === params.id);
 
   if (!service) {
     notFound();
   }
+
+  const handleBookingSuccess = () => {
+    setDialogOpen(false);
+  };
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -90,7 +96,7 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
                 R{service.price.cash?.toFixed(2)}
               </p>
             </div>
-            <Dialog>
+            <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
               <DialogTrigger asChild>
                 <Button size="lg" className="w-full sm:w-auto">
                   Book Session
@@ -103,7 +109,7 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
                     Fill in the details below to book your session for "{service.title}".
                   </DialogDescription>
                 </DialogHeader>
-                <BookingForm service={service} />
+                <BookingForm service={service} onBookingSuccess={handleBookingSuccess} />
               </DialogContent>
             </Dialog>
           </div>
@@ -130,4 +136,3 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
     </div>
   );
 }
-

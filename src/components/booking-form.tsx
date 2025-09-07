@@ -38,9 +38,10 @@ type BookingFormValues = z.infer<typeof bookingFormSchema>;
 
 interface BookingFormProps {
   service: Service;
+  onBookingSuccess: () => void;
 }
 
-export function BookingForm({ service }: BookingFormProps) {
+export function BookingForm({ service, onBookingSuccess }: BookingFormProps) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -69,8 +70,8 @@ export function BookingForm({ service }: BookingFormProps) {
     
     setIsSubmitting(false);
 
-    // Ideally, you would close the dialog here.
-    // This can be managed by lifting state up to the parent component.
+    // Call the success callback to close the dialog
+    onBookingSuccess();
   }
 
   return (
@@ -99,7 +100,7 @@ export function BookingForm({ service }: BookingFormProps) {
                 <Input placeholder="you@example.com" {...field} />
               </FormControl>
               <FormMessage />
-            </FormItem>
+            </FormIte>
           )}
         />
         <FormField
