@@ -86,7 +86,9 @@ export function SiteHeader() {
             <SearchBar />
           </div>
           <nav className="hidden md:flex items-center space-x-2">
-            <Button>List a Service</Button>
+            <Link href="/services/new">
+                <Button>List a Service</Button>
+            </Link>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="relative h-8 w-8 rounded-full">

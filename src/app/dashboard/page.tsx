@@ -118,10 +118,12 @@ export default function DashboardPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Button variant="secondary" className="w-full">
-                <PlusCircle className="mr-2" />
-                Create New Service
-              </Button>
+              <Link href="/services/new">
+                <Button variant="secondary" className="w-full">
+                  <PlusCircle className="mr-2" />
+                  Create New Service
+                </Button>
+              </Link>
             </CardContent>
           </Card>
            <Card>
