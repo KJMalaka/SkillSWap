@@ -11,7 +11,7 @@ const footerNavLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="sticky bottom-0 z-40 w-full border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 md:hidden">
+    <footer className="sticky bottom-0 z-40 w-full border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-around">
         {footerNavLinks.map((link) => (
           <Link href={link.href} key={link.href} className="flex flex-col items-center gap-1 text-muted-foreground hover:text-primary transition-colors">
