@@ -1,3 +1,6 @@
+
+"use client"
+
 import Image from "next/image";
 import { services } from "@/lib/data";
 import { notFound } from "next/navigation";
@@ -13,6 +16,15 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Separator } from "@/components/ui/separator";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { BookingForm } from "@/components/booking-form";
 
 export default function ServiceDetailPage({ params }: { params: { id: string } }) {
   const service = services.find((s) => s.id === params.id);
@@ -78,9 +90,22 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
                 R{service.price.cash?.toFixed(2)}
               </p>
             </div>
-            <Button size="lg" className="w-full sm:w-auto">
-              Book Session
-            </Button>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button size="lg" className="w-full sm:w-auto">
+                  Book Session
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                  <DialogTitle>Book a session</DialogTitle>
+                  <DialogDescription>
+                    Fill in the details below to book your session for "{service.title}".
+                  </DialogDescription>
+                </DialogHeader>
+                <BookingForm service={service} />
+              </DialogContent>
+            </Dialog>
           </div>
 
           <div className="grid grid-cols-2 gap-4 text-sm">
@@ -105,3 +130,4 @@ export default function ServiceDetailPage({ params }: { params: { id: string } }
     </div>
   );
 }
+
