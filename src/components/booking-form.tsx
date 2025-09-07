@@ -47,8 +47,8 @@ export function BookingForm({ service }: BookingFormProps) {
   const form = useForm<BookingFormValues>({
     resolver: zodResolver(bookingFormSchema),
     defaultValues: {
-      name: "",
-      email: "",
+      name: "Katlego Malaka",
+      email: "katlego@skillswap.co",
     },
   });
 

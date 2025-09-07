@@ -18,19 +18,19 @@ export default function ProfilePage() {
         <CardContent className="space-y-6">
           <div className="flex items-center space-x-4">
             <Avatar className="h-20 w-20">
-              <AvatarImage src="https://picsum.photos/100" alt="User" data-ai-hint="person" />
-              <AvatarFallback>U</AvatarFallback>
+              <AvatarImage src="https://picsum.photos/100" alt="Katlego Malaka" data-ai-hint="person" />
+              <AvatarFallback>KM</AvatarFallback>
             </Avatar>
             <Button variant="outline">Change Photo</Button>
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="name">Full Name</Label>
-              <Input id="name" defaultValue="Youth Member" />
+              <Input id="name" defaultValue="Katlego Malaka" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" defaultValue="member@skillswap.co" />
+              <Input id="email" type="email" defaultValue="katlego@skillswap.co" />
             </div>
           </div>
           <div className="space-y-2">

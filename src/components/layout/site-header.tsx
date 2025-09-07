@@ -93,17 +93,17 @@ export function SiteHeader() {
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="relative h-8 w-8 rounded-full">
                   <Avatar className="h-8 w-8">
-                    <AvatarImage src="https://picsum.photos/100" alt="User" data-ai-hint="person" />
-                    <AvatarFallback>U</AvatarFallback>
+                    <AvatarImage src="https://picsum.photos/100" alt="Katlego Malaka" data-ai-hint="person" />
+                    <AvatarFallback>KM</AvatarFallback>
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-56" align="end" forceMount>
                 <DropdownMenuLabel className="font-normal">
                   <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-medium leading-none">Youth Member</p>
+                    <p className="text-sm font-medium leading-none">Katlego Malaka</p>
                     <p className="text-xs leading-none text-muted-foreground">
-                      member@skillswap.co
+                      katlego@skillswap.co
                     </p>
                   </div>
                 </DropdownMenuLabel>
