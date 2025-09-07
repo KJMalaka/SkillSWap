@@ -1,12 +1,13 @@
 
 import Link from "next/link";
-import { LayoutDashboard, User, Coins, Settings } from "lucide-react";
+import { Home, Layers, Coins, Settings, User } from "lucide-react";
 
 const footerNavLinks = [
-    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/profile", label: "Profile", icon: User },
+    { href: "/", label: "Home", icon: Home },
+    { href: "/", label: "Services", icon: Layers },
     { href: "/credits", label: "Credits", icon: Coins },
     { href: "/settings", label: "Settings", icon: Settings },
+    { href: "/profile", label: "Profile", icon: User },
 ];
 
 export function SiteFooter() {

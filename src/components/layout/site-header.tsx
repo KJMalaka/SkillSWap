@@ -1,7 +1,8 @@
+
 "use client";
 
 import Link from "next/link";
-import { Layers, Coins, User as UserIcon, LogOut, Settings, LayoutDashboard, Menu } from "lucide-react";
+import { Layers, Coins, User as UserIcon, LogOut, Settings, Home, Menu } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -27,7 +28,7 @@ const NavLink = ({ href, children }: { href: string, children: React.ReactNode }
 );
 
 const mainNavLinks = [
-    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/dashboard", label: "Dashboard", icon: Home },
     { href: "/profile", label: "Profile", icon: UserIcon },
     { href: "/credits", label: "Credits", icon: Coins },
     { href: "/settings", label: "Settings", icon: Settings },
@@ -111,7 +112,7 @@ export function SiteHeader() {
                 <DropdownMenuGroup>
                   <Link href="/dashboard">
                     <DropdownMenuItem>
-                      <LayoutDashboard className="mr-2 h-4 w-4" />
+                      <Home className="mr-2 h-4 w-4" />
                       <span>Dashboard</span>
                     </DropdownMenuItem>
                   </Link>
